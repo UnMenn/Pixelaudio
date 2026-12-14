@@ -1,0 +1,58 @@
+[gd_scene format=3 uid="uid://b2u3kwitl35cn"]
+
+[ext_resource type="PackedScene" uid="uid://f8twvf2drbbi" path="res://Scenes/painting.tscn" id="1_ebmjs"]
+[ext_resource type="PackedScene" uid="uid://dxwp5rjdgn8rw" path="res://Scenes/canvas.tscn" id="2_qxrlw"]
+[ext_resource type="Script" uid="uid://bb6vr6prgs5o3" path="res://Scripts/sound_gen.gd" id="3_wrm1d"]
+
+[node name="Game" type="Node2D" unique_id=619657734]
+
+[node name="Painting" parent="." unique_id=998609519 instance=ExtResource("1_ebmjs")]
+
+[node name="Camera2D" type="Camera2D" parent="Painting" unique_id=1943913652]
+zoom = Vector2(8, 8)
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1040881087]
+
+[node name="Canvas" parent="CanvasLayer" unique_id=717558791 instance=ExtResource("2_qxrlw")]
+unique_name_in_owner = true
+visible = false
+
+[node name="Play" type="Button" parent="CanvasLayer" unique_id=603932999]
+offset_right = 99.0
+offset_bottom = 31.0
+text = "play song"
+
+[node name="Random" type="Button" parent="CanvasLayer" unique_id=1055506743]
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -70.0
+offset_bottom = 31.0
+grow_horizontal = 0
+text = "random"
+
+[node name="Stop" type="Button" parent="CanvasLayer" unique_id=1024138359]
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_top = -8.0
+offset_right = 8.0
+grow_vertical = 0
+text = "Stop"
+
+[node name="Label" type="Label" parent="CanvasLayer" unique_id=34944644]
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -72.0
+offset_right = 72.0
+offset_bottom = 23.0
+grow_horizontal = 2
+text = "PRESS SPACEBAR TO EDIT CANVAS"
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=555950283]
+script = ExtResource("3_wrm1d")
+
+[connection signal="pressed" from="CanvasLayer/Play" to="AudioStreamPlayer" method="_on_play_pressed"]
+[connection signal="pressed" from="CanvasLayer/Random" to="CanvasLayer/Canvas" method="_on_random_pressed"]
+[connection signal="pressed" from="CanvasLayer/Stop" to="AudioStreamPlayer" method="_on_stop_pressed"]

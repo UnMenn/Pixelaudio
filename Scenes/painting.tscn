@@ -1,0 +1,14 @@
+[gd_scene format=3 uid="uid://f8twvf2drbbi"]
+
+[ext_resource type="Script" uid="uid://dat67jt37nblv" path="res://Scripts/painting.gd" id="1_qii2d"]
+[ext_resource type="Texture2D" uid="uid://b2mbo2w4nl336" path="res://Sprites/frame.png" id="2_wwaub"]
+[ext_resource type="Texture2D" uid="uid://ci37xytlo5lgy" path="res://Sprites/square.png" id="3_wjnop"]
+
+[node name="Painting" type="Node2D" unique_id=998609519]
+script = ExtResource("1_qii2d")
+
+[node name="Frame" type="Sprite2D" parent="." unique_id=960476856]
+texture = ExtResource("2_wwaub")
+
+[node name="Painting" type="Sprite2D" parent="." unique_id=1770770828]
+texture = ExtResource("3_wjnop")
