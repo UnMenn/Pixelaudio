@@ -102,6 +102,19 @@ offset_bottom = 23.0
 grow_horizontal = 2
 text = "PRESS SPACEBAR TO EDIT CANVAS"
 
+[node name="Input" type="LineEdit" parent="CanvasLayer" unique_id=862617078]
+visible = false
+anchors_preset = 14
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_top = -15.5
+offset_bottom = 15.5
+grow_horizontal = 2
+grow_vertical = 2
+placeholder_text = "Write code song then enter"
+alignment = 1
+
 [node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=555950283]
 script = ExtResource("3_wrm1d")
 
@@ -110,3 +123,6 @@ script = ExtResource("3_wrm1d")
 [connection signal="pressed" from="CanvasLayer/Stop" to="AudioStreamPlayer" method="_on_stop_pressed"]
 [connection signal="pressed" from="CanvasLayer/Gallery" to="." method="_on_gallery_pressed"]
 [connection signal="pressed" from="CanvasLayer/Save" to="." method="_on_save_pressed"]
+[connection signal="pressed" from="CanvasLayer/Share" to="." method="_on_share_pressed"]
+[connection signal="pressed" from="CanvasLayer/Import" to="." method="_on_import_pressed"]
+[connection signal="text_submitted" from="CanvasLayer/Input" to="." method="_on_input_text_submitted"]
