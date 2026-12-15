@@ -4,6 +4,9 @@ var GRID_SIZE: int = GameManager.data.GRID_SIZE
 var active_color: Color = Color(0,0,0)
 var is_painting = false
 
+var http_request: HTTPRequest
+const API_URL = ""
+
 @onready var grid_container: GridContainer = $CenterContainer/PanelContainer/MarginContainer/VSplitContainer/Drawing/GridContainer
 @onready var color_picker_button: ColorPickerButton = $CenterContainer/PanelContainer/MarginContainer/VSplitContainer/Drawing/ColorPickerButton
 @onready var painting: Node2D = $"../../Painting"
@@ -118,7 +121,6 @@ func change_color_from_neigh(index: int, prev_index: int):
 			cell.modulate = color
 
 
-
 func get_hue_distance(a: Color, b: Color) -> float:
 	var distance = absf(a.h - b.h)
 	return minf(distance, 1.0 - distance)
@@ -155,6 +157,7 @@ func get_next_color(above: Color, left: Color) -> Color:
 	return get_monochrome(
 		above if randf() < 0.5 else left
 	)
+
 
 
 func _input(event: InputEvent) -> void:

@@ -1,0 +1,41 @@
+[gd_scene format=3 uid="uid://c2or85e8pkhul"]
+
+[ext_resource type="Script" uid="uid://7s3jp6ejrbcv" path="res://Scripts/saved_painting.gd" id="1_n7l3m"]
+[ext_resource type="Texture2D" uid="uid://b2mbo2w4nl336" path="res://Sprites/frame.png" id="1_v6sq2"]
+[ext_resource type="Texture2D" uid="uid://ci37xytlo5lgy" path="res://Sprites/square.png" id="2_wby0k"]
+
+[node name="Saved_Painting" type="Control" unique_id=2024407734]
+custom_minimum_size = Vector2(128, 128)
+propagate_maximum_size = true
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_right = -252.0
+offset_bottom = 252.0
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(8, 8)
+script = ExtResource("1_n7l3m")
+
+[node name="Painting" type="TextureRect" parent="." unique_id=1114724032]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("2_wby0k")
+expand_mode = 1
+
+[node name="Frame" type="TextureButton" parent="." unique_id=244526186]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture_normal = ExtResource("1_v6sq2")
+stretch_mode = 0
+
+[connection signal="pressed" from="Frame" to="." method="_on_frame_pressed"]
